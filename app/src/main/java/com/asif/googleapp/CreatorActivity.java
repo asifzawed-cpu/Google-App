@@ -224,7 +224,7 @@ public class CreatorActivity extends AppCompatActivity {
                         : new MediaItem.Builder().setUri(u).setImageDurationMs(IMAGE_MS).build();
                 items.add(new EditedMediaItem.Builder(mi).setEffects(effects).build());
             }
-            EditedMediaItemSequence videoSeq = new EditedMediaItemSequence.Builder(items).build();
+            EditedMediaItemSequence videoSeq = new EditedMediaItemSequence(items);
 
             Composition composition;
             if (music != null) {
@@ -234,8 +234,9 @@ public class CreatorActivity extends AppCompatActivity {
                         .setClippingConfiguration(new MediaItem.ClippingConfiguration.Builder()
                                 .setEndPositionMs(totalMs).build())
                         .build();
-                EditedMediaItemSequence audioSeq = new EditedMediaItemSequence.Builder(
-                        new EditedMediaItem.Builder(am).setRemoveVideo(true).build()).build();
+                EditedMediaItemSequence audioSeq = new EditedMediaItemSequence(
+                        java.util.Collections.singletonList(
+                                new EditedMediaItem.Builder(am).setRemoveVideo(true).build()));
                 composition = new Composition.Builder(
                         ImmutableList.<EditedMediaItemSequence>of(videoSeq, audioSeq)).build();
             } else {
