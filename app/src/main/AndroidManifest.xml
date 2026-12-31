@@ -32,6 +32,12 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".VideoPlayerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:parentActivityName=".FolderActivity" />
+
+        <activity
             android:name=".SummarizerActivity"
             android:exported="false"
             android:label="@string/summarizer_title" />

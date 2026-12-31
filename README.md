@@ -14,6 +14,7 @@ Target repo: `https://github.com/asifzawed-cpu/Google-App.git`
 ## Phase 2 Included (Gallery)
 - **Bottom tabs: Pictures · Videos · All.** Each lists folders that hold that media type.
 - **Folders include subfolders.** Every photo/video is grouped by its real folder, at any depth.
+- **In-app video player:** tapping a video plays it with Media3 ExoPlayer and resumes after rotation.
 - **Folder view:** thumbnail grid for one folder; tap to open in your phone's viewer/player.
 - **Manage:** long-press to select, Select all, then Delete (Android 11+ shows the system confirmation).
 - **Refresh** (overflow menu) rescans the phone.

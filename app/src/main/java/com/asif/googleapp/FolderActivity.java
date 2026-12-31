@@ -69,6 +69,13 @@ public class FolderActivity extends AppCompatActivity implements MediaAdapter.Li
 
     @Override
     public void onOpen(MediaItem item) {
+        if (item.isVideo) {
+            Intent v = new Intent(this, VideoPlayerActivity.class);
+            v.putExtra(VideoPlayerActivity.EXTRA_URI, item.uri.toString());
+            v.putExtra(VideoPlayerActivity.EXTRA_NAME, item.name);
+            startActivity(v);
+            return;
+        }
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setDataAndType(item.uri, item.isVideo ? "video/*" : "image/*");
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
