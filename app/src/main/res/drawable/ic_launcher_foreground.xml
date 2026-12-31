@@ -17,11 +17,9 @@
         android:fillColor="#38BDF8"
         android:pathData="M36,68 L47,53 L55,62 L60,57 L64,62 V68 z" />
     <!-- sun -->
-    <circle
+    <path
         android:fillColor="#FBBF24"
-        android:cx="58"
-        android:cy="47"
-        android:r="3.5" />
+        android:pathData="M61.5,47 a3.5,3.5 0 1 1 -7,0 a3.5,3.5 0 1 1 7,0 z" />
     <!-- smart sparkle -->
     <path
         android:fillColor="#38BDF8"
