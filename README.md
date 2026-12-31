@@ -19,6 +19,7 @@ Target repo: `https://github.com/asifzawed-cpu/Google-App.git`
 - **Manage:** long-press to select, Select all, then Delete (Android 11+ shows the system confirmation).
 - **Refresh** (overflow menu) rescans the phone.
 - **Stage View** (overflow menu): full-screen slideshow with slow zoom/pan. Modes: Play all photos, Folder play, and Search & play similar (local SQLite index of name, date, folder; OCR text and Gemini tags are reserved columns for the next steps).
+- **Video Creator** (overflow menu): pick photos and clips, optional music and caption, then a 9:16, 16:9 or 1:1 preset. Media3 Transformer exports an MP4 to Movies/GallerySmart with a Share button. Photos get 3 seconds each. Needs Android 10 or newer.
 - **Summarizer** (overflow menu) opens the Phase 1 screen.
 
 ## Quick Upload & Download Steps

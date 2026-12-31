@@ -160,6 +160,10 @@ public class MainActivity extends AppCompatActivity {
             loadMedia();
             return true;
         }
+        if (id == R.id.action_creator) {
+            startActivity(new Intent(this, CreatorActivity.class));
+            return true;
+        }
         if (id == R.id.action_stage) {
             showStageChooser();
             return true;

@@ -6,6 +6,10 @@
         android:title="@string/refresh"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_creator"
+        android:title="@string/video_creator"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_stage"
         android:title="@string/stage_view"
         app:showAsAction="never" />

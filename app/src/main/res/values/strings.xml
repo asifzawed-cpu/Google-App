@@ -29,4 +29,25 @@
     <string name="stage_search_hint">Name, folder, tag or text</string>
     <string name="stage_play">Play</string>
     <string name="stage_empty">No photos to show.</string>
+    <string name="video_creator">Video Creator</string>
+    <string name="creator_title">Video Creator</string>
+    <string name="creator_pick">1. Pick photos &amp; clips</string>
+    <string name="creator_pick_music">2. Pick background music (optional)</string>
+    <string name="creator_music_none">No music selected</string>
+    <string name="creator_music_set">Music selected</string>
+    <string name="creator_caption_hint">3. Caption text (optional)</string>
+    <string name="creator_preset">4. Layout</string>
+    <string name="preset_916">9:16 Vertical · Status &amp; Reels</string>
+    <string name="preset_169">16:9 Landscape · Presentations &amp; TV</string>
+    <string name="preset_11">1:1 Square · Instagram feed</string>
+    <string name="creator_export">5. Export MP4</string>
+    <string name="creator_share">Share</string>
+    <string name="creator_none">Nothing selected</string>
+    <string name="creator_picked">%d item(s) selected</string>
+    <string name="creator_empty">Pick at least one photo or clip.</string>
+    <string name="creator_android10">Saving to the gallery needs Android 10 or newer.</string>
+    <string name="creator_preparing">Preparing…</string>
+    <string name="creator_exporting">Exporting…</string>
+    <string name="creator_saved">Saved to Movies/GallerySmart</string>
+    <string name="creator_failed">Export failed: %s</string>
 </resources>
