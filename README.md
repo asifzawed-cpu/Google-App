@@ -1,27 +1,30 @@
 # Gallery Smart (Java + Python APK)
 
-Repo: `https://github.com/asifzawed-cpu/Google-App.git`
+Target repo: `https://github.com/asifzawed-cpu/Google-App.git`
 
-## What the app does
-- **Bottom tabs: Pictures · Videos · All.** Each tab lists folders that hold that media type.
-- **Folders include subfolders.** Every photo/video on the phone is indexed by its real folder, at any depth.
-- **Folder view:** thumbnail grid for one folder. Tap to open in your phone's viewer/player.
-- **Manage:** long-press to select, Select all, then Delete. Android 11+ shows the system delete confirmation.
-- **Refresh** (overflow menu) rescans MediaStore.
-- **Summarizer** (overflow menu): the original Gemini summarizer with encrypted API key and offline SQLite cache (`gemini_cache.py`), unchanged.
+## Phase 1 Included
+- App & APK name: **Gallery Smart** (`Gallery-Smart.apk`)
+- 100% Java + Python (Chaquopy 3.11)
+- Encrypted Gemini API key storage
+- Offline SQLite cache (`gemini_cache.py`) so repeat requests skip API calls
+- Read-Aloud (Android TTS) + Full Storage permission button (in the Summarizer screen)
+- GitHub Actions cloud APK builder (`.github/workflows/build-apk.yml`)
+- Libraries pre-wired for Phase 2/3: Media3 (ExoPlayer + Transformer) and ML Kit OCR
 
-## Stack
-- Java 17, AndroidX, Material 1.12 (BottomNavigationView, RecyclerView)
-- MediaStore for scanning; `loadThumbnail` (Android 10+) with MINI_KIND fallback for Android 8–9
-- Chaquopy 15 (Python 3.11) for the summarizer
-- minSdk 26, targetSdk 34
+## Phase 2 Included (Gallery)
+- **Bottom tabs: Pictures · Videos · All.** Each lists folders that hold that media type.
+- **Folders include subfolders.** Every photo/video is grouped by its real folder, at any depth.
+- **Folder view:** thumbnail grid for one folder; tap to open in your phone's viewer/player.
+- **Manage:** long-press to select, Select all, then Delete (Android 11+ shows the system confirmation).
+- **Refresh** (overflow menu) rescans the phone.
+- **Summarizer** (overflow menu) opens the Phase 1 screen.
 
-## Permissions
-- Android 13+: `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`
-- Android 8–12: `READ_EXTERNAL_STORAGE`
-- `MANAGE_EXTERNAL_STORAGE`: only used by the Summarizer's "Grant Full Storage Access" button.
+## Quick Upload & Download Steps
+1. Upload the extracted files from this ZIP to `https://github.com/asifzawed-cpu/Google-App.git` (branch `main`).
+2. Open the **Actions** tab on GitHub — the `Build Gallery Smart APK` workflow starts automatically.
+3. Click the finished run and download **Gallery-Smart-apk** (`Gallery-Smart.apk`) to install on your phone.
 
-## Build (GitHub Actions)
-1. Push to `main`. The `Build Gallery Smart APK` workflow runs automatically.
-2. Open the run under **Actions** and download the **Gallery-Smart-apk** artifact (`Gallery-Smart.apk`).
-3. Install it on the phone (allow installs from unknown sources).
+## Stack and permissions
+- Java 17, AndroidX, Material 1.12, minSdk 26, targetSdk 34
+- Android 13+: `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`; Android 8–12: `READ_EXTERNAL_STORAGE`
+- `MANAGE_EXTERNAL_STORAGE`: only the Summarizer's Full Storage button uses it.
