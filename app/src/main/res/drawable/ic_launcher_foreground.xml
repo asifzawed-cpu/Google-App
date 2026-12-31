@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- gallery frame -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M32,36 a4,4 0 0 1 4,-4 h36 a4,4 0 0 1 4,4 v36 a4,4 0 0 1 -4,4 h-36 a4,4 0 0 1 -4,-4 z" />
+    <!-- picture area -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M36,40 h28 v28 h-28 z" />
+    <!-- mountains -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M36,68 L47,53 L55,62 L60,57 L64,62 V68 z" />
+    <!-- sun -->
+    <circle
+        android:fillColor="#FBBF24"
+        android:cx="58"
+        android:cy="47"
+        android:r="3.5" />
+    <!-- smart sparkle -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M76,24 L77.5,28.5 L82,30 L77.5,31.5 L76,36 L74.5,31.5 L70,30 L74.5,28.5 z" />
+</vector>
