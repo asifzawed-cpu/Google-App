@@ -8,12 +8,15 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -157,10 +160,72 @@ public class MainActivity extends AppCompatActivity {
             loadMedia();
             return true;
         }
+        if (id == R.id.action_stage) {
+            showStageChooser();
+            return true;
+        }
         if (id == R.id.action_summarizer) {
             startActivity(new Intent(this, SummarizerActivity.class));
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void showStageChooser() {
+        String[] modes = {
+                getString(R.string.stage_mode_all),
+                getString(R.string.stage_mode_folder),
+                getString(R.string.stage_mode_similar)
+        };
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.stage_view)
+                .setItems(modes, (d, which) -> {
+                    if (which == 0) {
+                        startStage(StageActivity.MODE_ALL, null, null);
+                    } else if (which == 1) {
+                        pickFolderForStage();
+                    } else {
+                        askSearchForStage();
+                    }
+                })
+                .show();
+    }
+
+    private void pickFolderForStage() {
+        List<GalleryData.Folder> folders = GalleryData.folders(GalleryData.MODE_PICTURES);
+        if (folders.isEmpty()) {
+            Toast.makeText(this, R.string.stage_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] names = new String[folders.size()];
+        for (int i = 0; i < folders.size(); i++) {
+            GalleryData.Folder f = folders.get(i);
+            names[i] = f.name + "  (" + f.countsText() + ")";
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.stage_pick_folder)
+                .setItems(names, (d, which) ->
+                        startStage(StageActivity.MODE_FOLDER, folders.get(which).path, null))
+                .show();
+    }
+
+    private void askSearchForStage() {
+        EditText input = new EditText(this);
+        input.setHint(R.string.stage_search_hint);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.stage_search_title)
+                .setView(input)
+                .setPositiveButton(R.string.stage_play, (d, w) ->
+                        startStage(StageActivity.MODE_SIMILAR, null, input.getText().toString().trim()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void startStage(int mode, String folder, String query) {
+        Intent i = new Intent(this, StageActivity.class);
+        i.putExtra(StageActivity.EXTRA_MODE, mode);
+        i.putExtra(StageActivity.EXTRA_FOLDER, folder);
+        i.putExtra(StageActivity.EXTRA_QUERY, query);
+        startActivity(i);
     }
 }

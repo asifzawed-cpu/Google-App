@@ -20,4 +20,13 @@
     <string name="selected_count">%d selected</string>
     <string name="no_viewer">No app found to open this file.</string>
     <string name="nothing_here">Nothing in this folder.</string>
+    <string name="stage_view">Stage View</string>
+    <string name="stage_mode_all">Play all photos</string>
+    <string name="stage_mode_folder">Folder play</string>
+    <string name="stage_mode_similar">Search &amp; play similar</string>
+    <string name="stage_pick_folder">Choose a folder</string>
+    <string name="stage_search_title">Search photos</string>
+    <string name="stage_search_hint">Name, folder, tag or text</string>
+    <string name="stage_play">Play</string>
+    <string name="stage_empty">No photos to show.</string>
 </resources>

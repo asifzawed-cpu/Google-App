@@ -45,6 +45,7 @@ final class GalleryData {
             ITEMS.addAll(all);
         }
         loaded = true;
+        MediaDb.get(ctx).sync(all);
     }
 
     private static List<MediaItem> query(Context ctx, Uri base, boolean video) {
@@ -80,7 +81,28 @@ final class GalleryData {
         return out;
     }
 
-    private static List<MediaItem> snapshot() {
+    static List<MediaItem> allPhotos() {
+        List<MediaItem> out = new ArrayList<>();
+        for (MediaItem m : snapshot()) {
+            if (!m.isVideo) {
+                out.add(m);
+            }
+        }
+        return out;
+    }
+
+    /** Photos whose URI key is in the given set, newest first. */
+    static List<MediaItem> photosWithKeys(Set<String> keys) {
+        List<MediaItem> out = new ArrayList<>();
+        for (MediaItem m : snapshot()) {
+            if (!m.isVideo && keys.contains(m.key())) {
+                out.add(m);
+            }
+        }
+        return out;
+    }
+
+    static List<MediaItem> snapshot() {
         synchronized (ITEMS) {
             return new ArrayList<>(ITEMS);
         }
