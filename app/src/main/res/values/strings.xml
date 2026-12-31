@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gallery Smart</string>
+    <string name="summarizer_title">Summarizer</string>
+    <string name="nav_pictures">Pictures</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_all">All</string>
+    <string name="empty_media">No photos or videos found. Add media, then tap Refresh.</string>
+    <string name="need_permission">Allow access to photos and videos to see your gallery.</string>
+    <string name="loading_media">Loading media…</string>
+    <string name="grant_access">Grant media access</string>
+    <string name="refresh">Refresh</string>
+    <string name="summarizer">Summarizer</string>
+    <string name="select_all">Select all</string>
+    <string name="btn_delete">Delete</string>
+    <string name="delete_title">Delete items?</string>
+    <string name="delete_message">%d item(s) will be deleted from your phone.</string>
+    <string name="delete_failed">Could not delete the items.</string>
+    <string name="deleted_count">Deleted %d item(s)</string>
+    <string name="selected_count">%d selected</string>
+    <string name="no_viewer">No app found to open this file.</string>
+    <string name="nothing_here">Nothing in this folder.</string>
+</resources>
