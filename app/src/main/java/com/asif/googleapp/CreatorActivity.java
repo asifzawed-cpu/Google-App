@@ -199,7 +199,11 @@ public class CreatorActivity extends AppCompatActivity {
         } catch (Exception e) {
             return IMAGE_MS;
         } finally {
-            r.release();
+            try {
+                r.release();
+            } catch (Exception ignored) {
+                // nothing to clean up
+            }
         }
     }
 
