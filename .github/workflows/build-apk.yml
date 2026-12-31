@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,3 +40,14 @@ jobs:
           name: Gallery-Smart-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish latest APK to the "latest-apk" release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          cp "$APK" Gallery-Smart.apk
+          gh release view latest-apk >/dev/null 2>&1 || \
+            gh release create latest-apk --title "Latest APK" --prerelease \
+              --notes "Built automatically from main at $GITHUB_SHA" --target "$GITHUB_SHA"
+          gh release upload latest-apk Gallery-Smart.apk --clobber
