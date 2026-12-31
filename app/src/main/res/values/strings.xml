@@ -50,4 +50,7 @@
     <string name="creator_exporting">Exporting…</string>
     <string name="creator_saved">Saved to Movies/GallerySmart</string>
     <string name="creator_failed">Export failed: %s</string>
+    <string name="player_error">Playback stopped (%s). Tap Retry to continue.</string>
+    <string name="player_retry">Retry</string>
+    <string name="player_open_other">Open in another app</string>
 </resources>
